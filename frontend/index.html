@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Data Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-hospital-user logo-icon"></i>
+                <h2>HealthData AI</h2>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-view="chat"><i class="fa-solid fa-message"></i> Chat</a>
+                <a href="#" class="nav-item" data-view="dashboard"><i class="fa-solid fa-chart-column"></i>
+                    Dashboard</a>
+                <a href="#" class="nav-item" data-view="datasets"><i class="fa-solid fa-database"></i> Datasets</a>
+                <a href="#" class="nav-item" data-view="settings"><i class="fa-solid fa-gear"></i> Settings</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=0D8ABC&color=fff"
+                        alt="User Avatar">
+                    <div class="user-info">
+                        <span class="user-name">Admin User</span>
+                        <span class="user-role">System Admin</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="header-titles">
+                    <h1>Healthcare Data Assistant</h1>
+                    <p>Ask questions about your <i>healthcare_data.csv</i> file.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn"><i class="fa-regular fa-bell"></i></button>
+                    <button class="icon-btn"><i class="fa-solid fa-circle-half-stroke"></i></button>
+                    <button id="admin-login-btn" class="primary-btn"><i class="fa-solid fa-user-shield"></i> Admin
+                        Login</button>
+                </div>
+            </header>
+
+            <div id="chat-view" class="view-section active">
+                <div class="chat-container">
+                    <div class="chat-history" id="chat-history">
+                        <!-- Default Welcome Message -->
+                        <div class="message assistant-message">
+                            <div class="message-avatar">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <p>Hello! I am your Healthcare Data Assistant. Ask me about <strong>Total
+                                        Revenue</strong>, <strong>Surgeries</strong>, or <strong>Department</strong>
+                                    stats.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <form id="chat-form">
+                            <div class="input-wrapper">
+                                <button type="button" class="attachment-btn" title="Attach file"><i
+                                        class="fa-solid fa-paperclip"></i></button>
+                                <input type="text" id="chat-input"
+                                    placeholder="Ask about patients, billing, or treatments..." autocomplete="off">
+                                <button type="submit" id="send-button" disabled><i
+                                        class="fa-solid fa-paper-plane"></i></button>
+                            </div>
+                            <div class="input-suggestions">
+                                <span class="suggestion-chip">What is the total revenue?</span>
+                                <span class="suggestion-chip">How many surgeries?</span>
+                                <span class="suggestion-chip">Which is the busiest department?</span>
+                                <span class="suggestion-chip">How many cases are pending?</span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard View -->
+            <div id="dashboard-view" class="view-section">
+                <!-- Global Intelligence Controls -->
+                <div class="dashboard-controls">
+                    <div class="control-item">
+                        <label for="global-disease-sel"><i class="fa-solid fa-virus"></i> Analysis Disease</label>
+                        <select id="global-disease-sel">
+                            <option value="Malaria">Malaria</option>
+                        </select>
+                    </div>
+                    <div class="control-item">
+                        <label for="global-year-sel"><i class="fa-solid fa-calendar-days"></i> Prediction Year</label>
+                        <select id="global-year-sel">
+                            <option value="2024">2024</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+
+                    <!-- 1. What-If Simulation Sandbox -->
+                    <section class="dashboard-card sandbox-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-vial"></i> What-If Simulation Sandbox</h3>
+                            <span class="badge">Predictive</span>
+                        </div>
+                        <div class="sandbox-content">
+                            <div class="sandbox-sidebar">
+                                <div class="slider-group">
+                                    <label>Healthcare Access (%): <span id="val-access">80</span>%</label>
+                                    <input type="range" id="slider-access" min="0" max="100" value="80">
+                                </div>
+                                <div class="slider-group">
+                                    <label>Doctors per 1000: <span id="val-doctors">2.5</span></label>
+                                    <input type="range" id="slider-doctors" min="0" max="10" step="0.1" value="2.5">
+                                </div>
+                                <div class="slider-group">
+                                    <label>Urbanization Rate (%): <span id="val-urban">75</span>%</label>
+                                    <input type="range" id="slider-urban" min="0" max="100" value="75">
+                                </div>
+                                <div class="slider-group">
+                                    <label>Education Index: <span id="val-edu">0.8</span></label>
+                                    <input type="range" id="slider-edu" min="0" max="1" step="0.01" value="0.8">
+                                </div>
+                            </div>
+                            <div class="sandbox-viz">
+                                <canvas id="gauge-mortality"></canvas>
+                                <p class="viz-label">Projected Mortality Impact</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 2. Geospatial Risk Heatmap -->
+                    <section class="dashboard-card map-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-earth-americas"></i> Geospatial Risk Heatmap</h3>
+                        </div>
+                        <div id="risk-globe-container" style="height: 400px; width: 100%;"></div>
+                    </section>
+
+                    <!-- 3. Persona Clustering -->
+                    <section class="dashboard-card persona-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-users-viewfinder"></i> Demographic Risk Profile</h3>
+                        </div>
+                        <div class="persona-content">
+                            <div class="persona-selector">
+                                <select id="sel-age">
+                                    <option value="0-18">Age: 0-18</option>
+                                    <option value="19-35">Age: 19-35</option>
+                                    <option value="36-60" selected>Age: 36-60</option>
+                                    <option value="61+">Age: 61+</option>
+                                </select>
+                                <select id="sel-gender">
+                                    <option value="Male">Gender: Male</option>
+                                    <option value="Female">Gender: Female</option>
+                                </select>
+                            </div>
+                            <div class="radar-container">
+                                <canvas id="radar-risk"></canvas>
+                            </div>
+                            <div id="persona-alert" class="risk-badge">Low Risk Demographic</div>
+                        </div>
+                    </section>
+
+                    <!-- 4. Key Drivers -->
+                    <section class="dashboard-card drivers-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-bolt"></i> Key Impact Drivers</h3>
+                            <span class="info-tooltip" title="What most influences the model's predictions?"><i
+                                    class="fa-solid fa-circle-question"></i></span>
+                        </div>
+                        <div class="drivers-content">
+                            <canvas id="bar-drivers"></canvas>
+                            <p id="driver-insight" class="insight-text">Loading model insights...</p>
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+
+            <!-- Datasets View -->
+            <div id="datasets-view" class="view-section">
+                <div class="view-content">
+                    <h2>Manage Datasets</h2>
+                    <p>Upload and manage your health tabular data.</p>
+                    <div class="dataset-placeholder">
+                        <div class="dataset-item">
+                            <i class="fa-solid fa-file-csv"></i>
+                            <div class="dataset-info">
+                                <h3>healthcare_data.csv</h3>
+                                <p>857 KB • Uploaded Today</p>
+                            </div>
+                            <button class="icon-btn"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings View -->
+            <div id="settings-view" class="view-section">
+                <div class="view-content">
+                    <h2>Settings</h2>
+                    <p>Configure your assistant preferences.</p>
+                    <div class="settings-placeholder">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h3>Dark Mode</h3>
+                                <p>Toggle dark or light theme</p>
+                            </div>
+                            <div class="toggle-switch active"></div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h3>Notifications</h3>
+                                <p>Receive alerts for new data</p>
+                            </div>
+                            <div class="toggle-switch active"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+    <!-- Admin Login Modal -->
+    <div id="login-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-lock"></i> Admin Access</h2>
+                <button id="close-modal" class="close-btn">&times;</button>
+            </div>
+            <form id="admin-login-form">
+                <div class="form-group">
+                    <label for="admin-user">Username</label>
+                    <input type="text" id="admin-user" required placeholder="Enter username">
+                </div>
+                <div class="form-group">
+                    <label for="admin-pass">Password</label>
+                    <input type="password" id="admin-pass" required placeholder="Enter password">
+                </div>
+                <div id="login-error" class="error-msg"></div>
+                <button type="submit" class="login-submit-btn">Login to Research Portal</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
