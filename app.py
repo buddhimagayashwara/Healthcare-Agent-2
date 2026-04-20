@@ -1,3 +1,9 @@
+"""
+app.py
+This is the main FastAPI application for the Healthcare Data Assistant.
+It loads the generated healthcare data and the trained multi-output model,
+and exposes REST API endpoints for chat-based querying and future incidence predictions.
+"""
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles

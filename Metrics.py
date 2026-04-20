@@ -1,3 +1,9 @@
+"""
+Metrics.py
+This script evaluates the trained multi-output machine learning model 
+on test data. It calculates and prints overall regression and classification 
+metrics (R^2, MAE, RMSE, Accuracy, Precision, Recall, F1-Score).
+"""
 import pandas as pd
 import numpy as np
 from sklearn.model_selection import train_test_split

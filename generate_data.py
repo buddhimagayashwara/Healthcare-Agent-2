@@ -1,3 +1,9 @@
+"""
+generate_data.py
+This script generates a random synthetic healthcare dataset with rows 
+ detailing dates, hospital branches, departments, treatments, and costs.
+It outputs the generated data into a csv file: 'healthcare_data.csv'.
+"""
 import pandas as pd
 import random
 from datetime import datetime, timedelta

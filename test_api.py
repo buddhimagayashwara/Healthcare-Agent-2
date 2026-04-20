@@ -1,3 +1,9 @@
+"""
+test_api.py
+This is a small script manually testing the basic live API endpoints of the 
+FastAPI application (e.g. testing the /api/diseases, /api/chat, and 
+/api/predict endpoints using the Python requests library).
+"""
 import requests
 
 def test_api():

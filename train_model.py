@@ -1,3 +1,10 @@
+"""
+train_model.py
+This script loads the global health statistics data, preprocesses it, and 
+trains a MultiOutput RandomForestRegressor to predict multiple metrics 
+like incidence rate, recovery rate, treatment cost, etc., based on various 
+disease and country features. The trained model is saved to disk.
+"""
 import pandas as pd
 import numpy as np
 from sklearn.model_selection import train_test_split

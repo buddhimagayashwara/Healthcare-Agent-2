@@ -1,3 +1,9 @@
+"""
+enhance_health_data.py
+This script enhances the global health statistics dataset by projecting 
+records for future years (2025-2030), adding realistic noisy trends 
+to existing combinations of countries and diseases.
+"""
 import pandas as pd
 import numpy as np
 import os

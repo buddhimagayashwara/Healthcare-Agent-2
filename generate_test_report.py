@@ -1,3 +1,10 @@
+"""
+generate_test_report.py
+This script runs a comprehensive suite of automated tests for the Healthcare 
+Agent API endpoints and web interface. It tests data loading, NLP engine, 
+predictions, explainability, UI load, and errors. It generates screenshots 
+of responses and compiles everything into a DOCX report ('Test_Report.docx').
+"""
 import os
 import requests
 import asyncio

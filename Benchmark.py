@@ -1,3 +1,9 @@
+"""
+Benchmark.py
+This script is used to benchmark different machine learning models 
+(Logistic Regression, Decision Tree, Random Forest) on global health statistics 
+data to compare their accuracy, recall, and F1-score.
+"""
 import pandas as pd
 import numpy as np
 from sklearn.model_selection import train_test_split
