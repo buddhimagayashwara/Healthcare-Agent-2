@@ -10,3 +10,7 @@ env.bak/
 venv.bak/
 .DS_Store
 *.log
+
+# Large files
+Model/multi_output_model.pkl
+Data File/Global_Health_Statistics.csv

@@ -11,7 +11,7 @@ def generate_healthcare_dataset(rows=10000):
     
     data = []
     start_date = datetime(2023, 1, 1)
-    
+        
     print(f"Generating {rows} rows of Healthcare data...")
     
     for _ in range(rows):

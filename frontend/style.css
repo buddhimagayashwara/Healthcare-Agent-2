@@ -1166,6 +1166,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
     background: rgba(139, 92, 246, 0.1);
     color: #8b5cf6;
 }
+
 /* --- ADMIN LOGIN MODAL --- */
 .modal-overlay {
     position: fixed;
@@ -1188,7 +1189,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
     border-radius: 16px;
     width: 100%;
     max-width: 400px;
-    border: 1px solid rgba(255,255,255,0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     transform: translateY(20px);
 }
@@ -1233,7 +1234,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
     width: 100%;
     padding: 12px 16px;
     background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255,255,255,0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 8px;
     color: #ffffff;
     font-size: 1rem;
@@ -1262,13 +1263,31 @@ input[type="range"]::-webkit-slider-thumb:hover {
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 @keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-8px); }
-    50% { transform: translateX(8px); }
-    75% { transform: translateX(-8px); }
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-8px);
+    }
+
+    50% {
+        transform: translateX(8px);
+    }
+
+    75% {
+        transform: translateX(-8px);
+    }
 }
